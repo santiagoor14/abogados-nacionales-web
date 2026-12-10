@@ -1,50 +1,53 @@
 /* ==========================================================================
-   Abogados Nacionales — Design tokens (V1)
-   Colores medidos píxel a píxel sobre el logo nuevo (serif verde + laurel oro).
-   Regla de oro: el Oro Laurel es línea, nunca superficie ni texto sobre claro.
+   Abogados Nacionales — Tokens V2
+   Paleta: manual de marca oficial (Negro Toga, Oliva, Madera, Crema).
+   Estilo: referencias modernas — bloques redondeados, bento, píldoras.
+   Contraste (manual): Oliva Laurel NUNCA como texto sobre claro (2,9:1).
    ========================================================================== */
 
 :root {
-  /* ---- Color: marca ---- */
-  --marfil: #FCF6F0;          /* Fondo de página (papel del logo) */
-  --papel: #FFFDF9;           /* Tarjetas, cabecera, campos */
-  --pergamino: #F4EBDD;       /* Fondo de alivio cálido */
-  --verde-laurel: #2B3E07;    /* Titulares, texto principal, botón primario — 10,9:1 sobre Marfil */
-  --verde-noche: #151E06;     /* Secciones oscuras */
-  --verde-bosque: #1E2A09;    /* Superficies sobre Verde Noche */
-  --oro-laurel: #B18D4B;      /* Filetes, iconos, hilo — NO texto sobre claro (2,9:1) */
-  --oro-profundo: #7E5D1C;    /* Texto oro sobre claro — 5,6:1 */
-  --oro-claro: #D2B279;       /* Texto y acentos sobre Verde Noche — 8,5:1 */
+  /* ---- Paleta principal (manual de marca) ---- */
+  --negro-toga: #050404;      /* Texto principal, secciones oscuras */
+  --oliva-laurel: #A09746;    /* Color de identidad: bloques, botón sobre negro */
+  --oliva-claro: #B0A863;     /* Cifras y acentos sobre negro — 8,4:1 */
+  --crema: #E8E4BF;           /* Crema Pergamino: tarjetas de alivio, bordes */
+  --madera: #79553B;          /* Madera Mazo: acentos y enlaces sobre claro — 6,3:1 */
+  --madera-oscura: #4F3419;   /* Sombra del mazo: bordes sobre negro, texto sobre Crema */
+  --gris-plata: #8B8A88;      /* Texto legal sobre negro, bordes secundarios */
 
-  /* ---- Color: texto y líneas ---- */
-  --texto: #343A2A;           /* Cuerpo sobre claro — 11:1 */
-  --texto-suave: #5E6352;     /* Secundario sobre claro — 5,8:1 */
-  --linea: #E7DCC6;           /* Bordes y divisores sobre claro */
-  --texto-oscuro: #FCF6F0;    /* Texto sobre Verde Noche — 16:1 */
-  --texto-oscuro-suave: #C9C3AE; /* Secundario sobre Verde Noche — 9,7:1 */
-  --linea-oscuro: rgba(210, 178, 121, 0.22);
+  /* ---- Neutros (manual) ---- */
+  --fondo: #FBFAF4;
+  --blanco: #FFFFFF;
+  --texto-cuerpo: #3A3530;
+  --texto-suave: #5A534B;
+  --carbon: #1A1714;          /* Superficie sobre negro (campos del manual) */
+  --carbon-2: #24201C;
+
+  /* ---- Derivados funcionales ---- */
+  --linea: #E6E1D2;
+  --linea-oscuro: rgba(232, 228, 191, 0.14);
+  --crema-suave: #F3F0DD;
+  --oliva-sombra: #8C843B;    /* Hover de bloques Oliva */
 
   /* ---- Tipografía ---- */
-  --font-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
-  --font-caps: "Cinzel", "Trajan Pro", "Cormorant Garamond", serif;
-  --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Clash Display", "Satoshi", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
 
-  --fs-display: clamp(2.75rem, 1.6rem + 4.2vw, 5.75rem);
-  --fs-h1: clamp(2.5rem, 1.6rem + 3.2vw, 4.75rem);
-  --fs-h2: clamp(2.1rem, 1.5rem + 2.2vw, 3.6rem);
-  --fs-h3: clamp(1.45rem, 1.2rem + 0.8vw, 1.95rem);
-  --fs-numeral: clamp(3.25rem, 2.2rem + 3.4vw, 5.5rem);
-  --fs-lead: clamp(1.08rem, 1rem + 0.35vw, 1.22rem);
-  --fs-body: 1.0625rem;       /* 17px */
-  --fs-small: 0.9375rem;      /* 15px */
-  --fs-caps: 0.78rem;         /* Cinzel, etiquetas */
+  --fs-hero: clamp(2.5rem, 1.5rem + 3.4vw, 4.6rem);
+  --fs-h1: clamp(2.4rem, 1.5rem + 3.4vw, 4.6rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.3vw, 3.5rem);
+  --fs-h3: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
+  --fs-big-num: clamp(2.8rem, 2rem + 2.6vw, 4.4rem);
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.78rem;
 
-  --lh-tight: 1.04;
-  --lh-heading: 1.12;
-  --lh-body: 1.7;
-  --track-caps: 0.22em;
+  --lh-display: 1.02;
+  --lh-heading: 1.08;
+  --lh-body: 1.65;
 
-  /* ---- Espacio (base 8) ---- */
+  /* ---- Espacio ---- */
   --s-1: 0.5rem;
   --s-2: 1rem;
   --s-3: 1.5rem;
@@ -53,29 +56,30 @@
   --s-6: 3rem;
   --s-8: 4rem;
   --s-10: 5rem;
-  --s-12: 6rem;
-  --section-y: clamp(5rem, 3rem + 7vw, 10rem);
-  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3rem);
-  --container: 1240px;
-  --measure: 66ch;
+  --section-y: clamp(4rem, 2.6rem + 5vw, 7.5rem);
+  --gutter: clamp(1rem, 0.4rem + 2.4vw, 2.5rem);
+  --frame: clamp(0.5rem, 0.2rem + 1vw, 1rem);   /* margen del marco redondeado del hero */
+  --container: 1320px;
+  --gap: clamp(0.75rem, 0.5rem + 0.6vw, 1.125rem);
 
   /* ---- Forma ---- */
-  --radius-sm: 2px;
-  --radius-tile: 20px;
-  --arch: 9999px 9999px var(--radius-tile) var(--radius-tile);
+  --r-xs: 10px;
+  --r-sm: 16px;
+  --r-md: 24px;
+  --r-lg: 32px;
+  --r-pill: 999px;
 
   /* ---- Movimiento ---- */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
   --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
-  --t-micro: 220ms;
-  --t-exit: 160ms;
-  --t-reveal: 700ms;
-  --t-media: 1100ms;
-  --stagger: 60ms;
+  --t-micro: 200ms;
+  --t-reveal: 650ms;
+  --t-media: 1000ms;
+  --stagger: 70ms;
 
   /* ---- Capas ---- */
-  --z-thread: 1;
   --z-header: 40;
+  --z-dock: 45;
   --z-fab: 50;
-  --z-menu: 60;
+  --z-dialog: 70;
 }

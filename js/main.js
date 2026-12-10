@@ -1,227 +1,320 @@
-/* Abogados Nacionales — interacciones (V1). Sin dependencias. */
+/* Abogados Nacionales — interacciones V2. Sin dependencias. */
 (function () {
   "use strict";
 
-  // PENDIENTE: reemplazar por el número real de WhatsApp (formato internacional sin +).
+  // PENDIENTE: número real de WhatsApp (formato internacional, sin +). Debe coincidir con _fuente/build.py
   var WHATSAPP = "573000000000";
+  function waLink(text) { return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text); }
+  function openWA(text) { window.open(waLink(text), "_blank", "noopener"); }
 
-  var doc = document.documentElement;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  /* ---------- Cabecera: estado al hacer scroll ---------- */
-  var header = document.querySelector(".site-header");
-  var fab = document.querySelector(".fab");
-  var hero = document.querySelector(".hero");
-
+  /* ---------- Cabecera y botón flotante ---------- */
+  var header = $(".site-header");
+  var fab = $(".fab");
+  var footer = $(".site-footer");
   function onScroll() {
     var y = window.scrollY;
-    if (header) header.classList.toggle("is-scrolled", y > 24);
+    if (header) header.classList.toggle("is-scrolled", y > 16);
     if (fab) {
-      var limit = hero ? hero.offsetHeight * 0.6 : 400;
-      var footer = document.querySelector(".site-footer");
-      var nearFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight * 0.85 : false;
-      fab.classList.toggle("is-visible", y > limit && !nearFooter);
+      var nearFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight * 0.9 : false;
+      fab.classList.toggle("is-visible", y > 560 && !nearFooter);
     }
-    updateThread();
   }
-
-  /* ---------- Hilo de oro ---------- */
-  var thread = document.querySelector(".thread");
-  var main = document.querySelector("main");
-  var ticking = false;
-
-  function updateThread() {
-    if (!thread || !main || reduced) return;
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var rect = main.getBoundingClientRect();
-      var progress = (window.innerHeight * 0.55 - rect.top) / rect.height;
-      progress = Math.max(0, Math.min(1, progress));
-      thread.style.setProperty("--progress", progress.toFixed(4));
-      ticking = false;
-    });
-  }
-
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", updateThread, { passive: true });
   onScroll();
 
-  /* ---------- Revelados al entrar en pantalla ---------- */
-  var revealables = document.querySelectorAll(".reveal, .media-reveal, .timeline, [data-count]");
-  if ("IntersectionObserver" in window && !reduced) {
-    // Los elementos con clip-path se observan a través de su contenedor:
-    // un elemento recortado al 100% no cuenta como visible para el observer.
-    var proxies = new Map();
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = proxies.get(entry.target) || entry.target;
-        el.classList.add("is-in");
-        if (el.hasAttribute("data-count")) countUp(el);
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
-    revealables.forEach(function (el) {
-      var watch = el;
-      if (el.classList.contains("media-reveal") && el.parentElement) {
-        watch = el.parentElement;
-        proxies.set(watch, el);
-      }
-      io.observe(watch);
-    });
-  } else {
-    revealables.forEach(function (el) { el.classList.add("is-in"); });
-  }
-
+  /* ---------- Revelados y contadores ---------- */
+  var items = $$(".reveal, [data-count]");
   function countUp(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10);
+    var target = parseFloat(el.getAttribute("data-count"));
     if (isNaN(target)) return;
+    var out = $("[data-count-value]", el) || el;
+    if (reduced) { out.textContent = target; return; }
     var start = null;
-    var duration = 1600;
-    var out = el.querySelector("[data-count-value]") || el;
     function frame(ts) {
       if (!start) start = ts;
-      var t = Math.min(1, (ts - start) / duration);
-      var eased = 1 - Math.pow(1 - t, 3);
-      out.textContent = Math.round(target * eased);
+      var t = Math.min(1, (ts - start) / 1400);
+      out.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
       if (t < 1) requestAnimationFrame(frame);
     }
-    out.textContent = "0";
     requestAnimationFrame(frame);
+  }
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        if (e.target.hasAttribute("data-count")) countUp(e.target);
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("is-in"); });
   }
 
   /* ---------- Menú móvil ---------- */
-  var toggle = document.querySelector(".menu-toggle");
-  var menu = document.getElementById("mobile-menu");
+  var toggle = $(".menu-toggle");
+  var menu = $("#mobile-menu");
   var lastFocus = null;
-
   function openMenu() {
     lastFocus = document.activeElement;
-    menu.classList.add("is-open");
-    menu.removeAttribute("inert");
-    menu.setAttribute("aria-hidden", "false");
-    toggle.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
-    var first = menu.querySelector("a, button");
-    if (first) first.focus();
+    menu.classList.add("is-open"); menu.removeAttribute("inert"); menu.setAttribute("aria-hidden", "false");
+    toggle.setAttribute("aria-expanded", "true"); document.body.style.overflow = "hidden";
+    var first = $("a, button", menu); if (first) first.focus();
   }
   function closeMenu() {
-    menu.classList.remove("is-open");
-    menu.setAttribute("inert", "");
-    menu.setAttribute("aria-hidden", "true");
-    toggle.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
+    menu.classList.remove("is-open"); menu.setAttribute("inert", ""); menu.setAttribute("aria-hidden", "true");
+    toggle.setAttribute("aria-expanded", "false"); document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
   if (toggle && menu) {
     toggle.addEventListener("click", openMenu);
-    menu.querySelectorAll("[data-close-menu]").forEach(function (b) { b.addEventListener("click", closeMenu); });
-    menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { if (menu.classList.contains("is-open")) closeMenu(); }); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && menu.classList.contains("is-open")) closeMenu();
-    });
+    $$("[data-close-menu]", menu).forEach(function (b) { b.addEventListener("click", closeMenu); });
+    $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { if (menu.classList.contains("is-open")) closeMenu(); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("is-open")) closeMenu(); });
   }
 
-  /* ---------- Pestañas accesibles ---------- */
-  document.querySelectorAll("[data-tabs]").forEach(function (root) {
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
+  /* ---------- Diálogo de emergencia 24/7 ---------- */
+  var sos = $("#sos-dialog");
+  if (sos && typeof sos.showModal === "function") {
+    $$("[data-sos]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (menu && menu.classList.contains("is-open")) closeMenu();
+        sos.showModal();
+      });
+    });
+    $$("[data-close-dialog]", sos).forEach(function (b) { b.addEventListener("click", function () { sos.close(); }); });
+    sos.addEventListener("click", function (e) { if (e.target === sos) sos.close(); });
+  }
+
+  /* ---------- Pestañas accesibles (también el stepper) ---------- */
+  $$("[data-tabs]").forEach(function (root) {
+    var tabs = $$('[role="tab"]', root);
+    var prog = $(".stepper__progress", root);
+    var prev = $("[data-step-prev]", root);
+    var next = $("[data-step-next]", root);
+    var current = 0;
+    function select(i, focus) {
+      current = i;
+      tabs.forEach(function (t, j) {
+        var on = j === i;
         t.setAttribute("aria-selected", on ? "true" : "false");
         t.tabIndex = on ? 0 : -1;
         var panel = document.getElementById(t.getAttribute("aria-controls"));
         if (panel) panel.hidden = !on;
       });
-      if (focus) tab.focus();
+      if (prog) prog.style.setProperty("--p", ((i + 1) / tabs.length * 100) + "%");
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === tabs.length - 1;
+      if (focus) tabs[i].focus();
     }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { select(tab, false); });
-      tab.addEventListener("keydown", function (e) {
-        var next = null;
-        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
-        if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
-        if (e.key === "Home") next = tabs[0];
-        if (e.key === "End") next = tabs[tabs.length - 1];
-        if (next) { e.preventDefault(); select(next, true); }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = null;
+        if (k === "ArrowRight") n = (i + 1) % tabs.length;
+        if (k === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        if (k === "Home") n = 0;
+        if (k === "End") n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); select(n, true); }
       });
     });
+    $$("[data-step-prev]", root).forEach(function (b) { b.addEventListener("click", function () { if (current > 0) select(current - 1, false); }); });
+    $$("[data-step-next]", root).forEach(function (b) { b.addEventListener("click", function () { if (current < tabs.length - 1) select(current + 1, false); }); });
+    select(0, false);
   });
 
-  /* ---------- Formulario → WhatsApp ---------- */
-  var form = document.getElementById("form-contacto");
-  if (form) {
-    var messages = {
-      nombre: "Escriba su nombre completo.",
-      telefono: "Escriba un teléfono de contacto (mínimo 7 dígitos).",
-      correo: "Revise el correo: debe tener el formato nombre@dominio.com.",
-      perfil: "Seleccione el perfil que mejor lo describe.",
-      mensaje: "Cuéntenos brevemente su caso (mínimo 10 caracteres).",
-      consentimiento: "Para continuar, autorice el tratamiento de sus datos personales."
-    };
-
-    function validateField(name) {
-      var field = form.querySelector('[data-field="' + name + '"]');
-      if (!field) return true;
-      var input = form.elements[name];
-      var ok = true;
-      if (name === "perfil") ok = !!form.querySelector('input[name="perfil"]:checked');
-      else if (name === "consentimiento") ok = input.checked;
-      else if (name === "telefono") ok = input.value.replace(/\D/g, "").length >= 7;
-      else if (name === "correo") ok = input.value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
-      else if (name === "mensaje") ok = input.value.trim().length >= 10;
-      else ok = input.value.trim().length > 1;
-      field.classList.toggle("is-invalid", !ok);
-      var err = field.querySelector(".field__error");
-      if (err) err.textContent = ok ? "" : messages[name];
-      var target = name === "perfil" ? null : input;
-      if (target) target.setAttribute("aria-invalid", ok ? "false" : "true");
-      return ok;
-    }
-
-    ["nombre", "telefono", "correo", "mensaje"].forEach(function (n) {
-      var el = form.elements[n];
-      if (el) el.addEventListener("blur", function () { if (el.value.trim() !== "" || el.dataset.touched) validateField(n); el.dataset.touched = "1"; });
-    });
-    form.querySelectorAll('input[name="perfil"]').forEach(function (r) { r.addEventListener("change", function () { validateField("perfil"); }); });
-    if (form.elements.consentimiento) form.elements.consentimiento.addEventListener("change", function () { validateField("consentimiento"); });
-
-    form.addEventListener("submit", function (e) {
+  /* ---------- Tarjeta de orientación del hero ---------- */
+  var triage = $("#triage");
+  if (triage) {
+    triage.addEventListener("submit", function (e) {
       e.preventDefault();
-      var names = ["nombre", "telefono", "correo", "perfil", "mensaje", "consentimiento"];
-      var firstBad = null;
-      names.forEach(function (n) { if (!validateField(n) && !firstBad) firstBad = n; });
-      if (firstBad) {
-        var target = firstBad === "perfil" ? form.querySelector('input[name="perfil"]') : form.elements[firstBad];
-        if (target) target.focus();
-        return;
-      }
-      var perfil = form.querySelector('input[name="perfil"]:checked').value;
-      var motivo = form.elements.motivo ? form.elements.motivo.value : "";
-      var text = [
-        "Hola, Abogados Nacionales. Quisiera hablar con un abogado.",
-        "",
-        "Nombre: " + form.elements.nombre.value.trim(),
-        "Teléfono: " + form.elements.telefono.value.trim(),
-        form.elements.correo.value.trim() ? "Correo: " + form.elements.correo.value.trim() : null,
-        "Perfil: " + perfil,
-        motivo ? "Motivo: " + motivo : null,
-        "",
-        form.elements.mensaje.value.trim()
-      ].filter(function (l) { return l !== null; }).join("\n");
-      var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
-      var status = document.getElementById("form-status");
-      if (status) {
-        status.hidden = false;
-        status.textContent = "Abrimos WhatsApp con su mensaje listo. Si no se abrió, escríbanos directamente al número de la firma.";
-      }
-      window.open(url, "_blank", "noopener");
+      var f = triage.elements;
+      openWA([
+        "Hola, Abogados Nacionales. Necesito orientación.",
+        "Soy: " + f.perfil.value,
+        "Caso: " + f.caso.value,
+        "Departamento: " + f.depto.value,
+        "Cuándo: " + f.cuando.value
+      ].join("\n"));
     });
   }
 
-  /* ---------- Año del pie ---------- */
-  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  /* ---------- Calculadora de capacidad (modelo 1:10) ---------- */
+  var calc = $("#calc");
+  if (calc) {
+    var range = $("input[type=range]", calc);
+    var outN = $("[data-out=n]", calc);
+    var outLaw = $("[data-out=abogados]", calc);
+    var outVic = $("[data-out=victimas]", calc);
+    var cta = $("[data-out=cta]", calc);
+    var update = function () {
+      var n = parseInt(range.value, 10);
+      var min = parseInt(range.min, 10), max = parseInt(range.max, 10);
+      range.style.setProperty("--fill", ((n - min) / (max - min) * 100) + "%");
+      var law = Math.ceil(n / 10);
+      outN.textContent = n;
+      outLaw.textContent = law;
+      outVic.textContent = Math.round(n / 2);
+      range.setAttribute("aria-valuetext", n + " siniestros activos");
+      cta.href = waLink("Hola, Abogados Nacionales. Represento a una aseguradora con cerca de " + n + " siniestros activos. Quisiera una propuesta de gestión (" + law + " abogados según el modelo 1:10).");
+    };
+    range.addEventListener("input", update);
+    update();
+  }
 
-  doc.classList.add("is-ready");
+  /* ---------- Checklist tras un accidente ---------- */
+  var checklist = $("#checklist");
+  if (checklist) {
+    var boxes = $$("input[type=checkbox]", checklist);
+    var bar = $(".ring__bar");
+    var label = $(".ring__label");
+    var msg = $("[data-check-msg]");
+    var KEY = "an-checklist";
+    try { (JSON.parse(sessionStorage.getItem(KEY)) || []).forEach(function (i) { if (boxes[i]) boxes[i].checked = true; }); } catch (err) { /* sin almacenamiento */ }
+    var render = function () {
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      var pct = done / boxes.length;
+      if (bar) bar.style.strokeDashoffset = String(402 * (1 - pct));
+      if (label) label.textContent = done + "/" + boxes.length;
+      if (msg) msg.textContent = done === boxes.length
+        ? "Completó los pasos. Ahora hable con un abogado para definir su defensa."
+        : done === 0 ? "Marque cada paso a medida que lo cumpla." : "Va bien. Le faltan " + (boxes.length - done) + " pasos.";
+      try { sessionStorage.setItem(KEY, JSON.stringify(boxes.map(function (b, i) { return b.checked ? i : -1; }).filter(function (i) { return i >= 0; }))); } catch (err) { /* sin almacenamiento */ }
+    };
+    boxes.forEach(function (b) { b.addEventListener("change", render); });
+    var reset = $("[data-check-reset]");
+    if (reset) reset.addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); render(); });
+    render();
+  }
+
+  /* ---------- Selector de cobertura ---------- */
+  var coverage = $("#coverage");
+  if (coverage) {
+    var chips = $$(".chip", coverage);
+    var covRoot = coverage.closest(".coverage-tool") || document;
+    var title = $("[data-cov=title]", covRoot);
+    var text = $("[data-cov=text]", covRoot);
+    var link = $("[data-cov=cta]", covRoot);
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        var d = c.getAttribute("data-depto");
+        var hq = d === "Atlántico";
+        title.textContent = hq ? "Atlántico: nuestra sede" : "Sí, cubrimos " + d;
+        text.textContent = hq
+          ? "Atendemos desde el Prado Office Center, en Barranquilla."
+          : "Un abogado de la firma se desplaza a " + d + " cuando el caso lo requiere.";
+        link.href = waLink("Hola, Abogados Nacionales. Tengo un caso en " + d + ".");
+      });
+    });
+  }
+
+  /* ---------- Filtro del equipo ---------- */
+  var teamFilter = $("#team-filter");
+  if (teamFilter) {
+    var fchips = $$(".chip", teamFilter);
+    var members = $$(".member");
+    fchips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var g = c.getAttribute("data-filter");
+        fchips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        members.forEach(function (m) { m.hidden = !(g === "todos" || m.getAttribute("data-group") === g); });
+      });
+    });
+  }
+
+  /* ---------- Formulario por pasos → WhatsApp ---------- */
+  var form = $("#form-contacto");
+  if (form) {
+    var steps = $$(".form-step", form);
+    var bars = $$(".form-steps span", form);
+    var count = $(".form-step-count", form);
+    var back = $("[data-form-back]", form);
+    var fwd = $("[data-form-next]", form);
+    var send = $("[data-form-send]", form);
+    var status = $("#form-status");
+    var step = 0;
+    var msgs = {
+      perfil: "Seleccione una opción para continuar.",
+      nombre: "Escriba su nombre completo.",
+      telefono: "Escriba un teléfono de contacto (mínimo 7 dígitos).",
+      correo: "Revise el correo: debe tener el formato nombre@dominio.com.",
+      mensaje: "Cuéntenos brevemente su caso (mínimo 10 caracteres).",
+      consentimiento: "Para enviar, autorice el tratamiento de sus datos personales."
+    };
+    var check = function (name) {
+      var field = $('[data-field="' + name + '"]', form);
+      var el = form.elements[name];
+      var ok;
+      if (name === "perfil") ok = !!$('input[name="perfil"]:checked', form);
+      else if (name === "consentimiento") ok = el.checked;
+      else if (name === "telefono") ok = el.value.replace(/\D/g, "").length >= 7;
+      else if (name === "correo") ok = el.value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+      else if (name === "mensaje") ok = el.value.trim().length >= 10;
+      else ok = el.value.trim().length > 1;
+      if (field) {
+        field.classList.toggle("is-invalid", !ok);
+        var err = $(".field__error", field);
+        if (err) err.textContent = ok ? "" : msgs[name];
+      }
+      if (el && el.setAttribute && name !== "perfil") el.setAttribute("aria-invalid", ok ? "false" : "true");
+      return ok;
+    };
+    var stepFields = [["perfil"], ["nombre", "telefono", "correo"], ["mensaje", "consentimiento"]];
+    var show = function (i) {
+      step = i;
+      steps.forEach(function (s, j) { s.hidden = j !== i; });
+      bars.forEach(function (b, j) { b.classList.toggle("is-on", j <= i); });
+      if (count) count.textContent = "Paso " + (i + 1) + " de " + steps.length;
+      back.hidden = i === 0;
+      fwd.hidden = i === steps.length - 1;
+      send.hidden = i !== steps.length - 1;
+    };
+    var validStep = function (i) {
+      var bad = null;
+      stepFields[i].forEach(function (n) { if (!check(n) && !bad) bad = n; });
+      if (bad) {
+        var t = bad === "perfil" ? $('input[name="perfil"]', form) : form.elements[bad];
+        if (t) t.focus();
+        return false;
+      }
+      return true;
+    };
+    fwd.addEventListener("click", function () {
+      if (validStep(step)) { show(step + 1); var first = $("input, textarea, select", steps[step]); if (first) first.focus(); }
+    });
+    back.addEventListener("click", function () { show(step - 1); });
+    $$('input[name="perfil"]', form).forEach(function (r) { r.addEventListener("change", function () { check("perfil"); }); });
+    ["nombre", "telefono", "correo", "mensaje"].forEach(function (n) {
+      var el = form.elements[n];
+      if (el) el.addEventListener("blur", function () { if (el.value.trim() !== "") check(n); });
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (step !== steps.length - 1) { fwd.click(); return; }
+      if (!validStep(step)) return;
+      var v = function (n) { return form.elements[n].value.trim(); };
+      openWA([
+        "Hola, Abogados Nacionales. Quisiera hablar con un abogado.",
+        "",
+        "Perfil: " + $('input[name="perfil"]:checked', form).value,
+        "Nombre: " + v("nombre"),
+        "Teléfono: " + v("telefono"),
+        v("correo") ? "Correo: " + v("correo") : null,
+        "Motivo: " + v("motivo"),
+        "",
+        v("mensaje")
+      ].filter(function (l) { return l !== null; }).join("\n"));
+      if (status) { status.hidden = false; status.textContent = "Abrimos WhatsApp con su mensaje listo. Si no se abrió, escríbanos directamente al número de la firma."; }
+    });
+    show(0);
+  }
+
+  /* ---------- Año del pie ---------- */
+  $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

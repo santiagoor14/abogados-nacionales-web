@@ -1,119 +1,143 @@
 title: Contacto — Abogados Nacionales
 description: Hable hoy con un abogado de Abogados Nacionales. WhatsApp, teléfono, correo y oficina en el Prado Office Center, Barranquilla. Reserva absoluta.
-tone: light
-cta: no
 ---
-<section class="hero hero--light" aria-labelledby="hero-title" style="padding-bottom: var(--s-6)">
-  <div class="container">
-    <p class="eyebrow load" style="--d:0">Contacto</p>
-    <h1 class="h1 load" id="hero-title" style="--d:1; max-width: 16ch">Hable hoy con <em>un abogado.</em></h1>
-    <p class="lead load" style="--d:2">Elija el canal que prefiera. Le respondemos con reserva absoluta.</p>
-  </div>
-</section>
-
-<section class="section section--tight" style="padding-top: 0" aria-label="Canales de contacto">
-  <div class="container">
-    <div class="cards">
-      <a class="card channel reveal" href="{{WA}}" target="_blank" rel="noopener">{{icon:whatsapp|icon--lg}}<span class="channel__label">WhatsApp · canal principal</span><span class="channel__value">{{WA_TXT}}</span></a>
-      <a class="card channel reveal" style="--d:1" href="{{TEL}}">{{icon:phone|icon--lg}}<span class="channel__label">Llámenos · PBX</span><span class="channel__value">{{TEL_TXT}}</span></a>
-      <a class="card channel reveal" style="--d:2" href="{{MAIL}}">{{icon:mail|icon--lg}}<span class="channel__label">Correo</span><span class="channel__value">{{MAIL_TXT}}</span></a>
-      <a class="card channel reveal" style="--d:3" href="https://maps.google.com/?q=Prado+Office+Center+Barranquilla" target="_blank" rel="noopener">{{icon:pin|icon--lg}}<span class="channel__label">Visítenos</span><span class="channel__value channel__value--sm">Cra 54 # 68-196, Of. 606<br>Prado Office Center, Barranquilla</span></a>
+<section class="framed on-dark stage stage--simple" aria-labelledby="hero-title">
+  <div class="container stage__grid">
+    <div class="stage__copy">
+      <span class="kicker load" style="--d:0">Contacto</span>
+      <h1 class="hero-title load" id="hero-title" style="--d:1">Hable hoy con <em>un abogado.</em></h1>
+      <p class="lead load" style="--d:2">Elija el canal que prefiera. Le respondemos con reserva absoluta.</p>
+      <div class="btn-row load" style="--d:3">
+        <a class="btn-pill" href="#formulario">Enviar una consulta<span class="btn-pill__circle">{{icon:arrow}}</span></a>
+      </div>
+    </div>
+    <div class="stage__side">
+      <div class="bento bento--2">
+        <a class="tile tile--olive load" style="--d:2" href="{{WA}}" target="_blank" rel="noopener"><div class="tile__top"><span class="tile__icon">{{icon:whatsapp|icon--lg}}</span><span class="tile__go">{{icon:arrow}}</span></div><div><h3 class="h3">WhatsApp</h3><p>{{WA_TXT}}</p></div></a>
+        <a class="tile tile--cream load" style="--d:3" href="{{TEL}}"><div class="tile__top"><span class="tile__icon">{{icon:phone|icon--lg}}</span><span class="tile__go">{{icon:arrow}}</span></div><div><h3 class="h3">Llámenos</h3><p>{{TEL_TXT}}</p></div></a>
+        <a class="tile load" style="--d:4" href="{{MAIL}}"><div class="tile__top"><span class="tile__icon">{{icon:mail|icon--lg}}</span><span class="tile__go">{{icon:arrow}}</span></div><div><h3 class="h3">Correo</h3><p>{{MAIL_TXT}}</p></div></a>
+        <a class="tile tile--wood load" style="--d:5" href="https://maps.google.com/?q=Prado+Office+Center+Barranquilla" target="_blank" rel="noopener"><div class="tile__top"><span class="tile__icon">{{icon:pin|icon--lg}}</span><span class="tile__go">{{icon:arrow}}</span></div><div><h3 class="h3">Visítenos</h3><p>Cra 54 # 68-196, Of. 606, Prado Office Center</p></div></a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section--paper" id="formulario" aria-labelledby="form-title">
-  <div class="container">
-    <div class="grid-12">
-      <div class="col-head">
-        <p class="eyebrow reveal">Consulta</p>
-        <h2 class="h2 reveal" style="--d:1" id="form-title">Cuéntenos <em>su caso</em></h2>
-        <p class="lead reveal" style="--d:2">Al enviar, abrimos WhatsApp con su mensaje listo para que un abogado le responda.</p>
-        <ul class="rule-list reveal" style="--d:3">
-          <li>{{icon:clock}}<div><strong>Atención 24/7 en siniestros</strong><span>Consultas generales: lunes a viernes, <span class="pendiente">[horario por confirmar]</span>.</span></div></li>
-          <li>{{icon:lock}}<div><strong>Reserva absoluta</strong><span>Sus datos y su caso se tratan con total confidencialidad.</span></div></li>
-        </ul>
+<section class="section" id="formulario" aria-labelledby="form-title">
+  <div class="container form-layout">
+    <div>
+      <span class="kicker reveal">Consulta</span>
+      <h2 class="h2 reveal" style="--d:1" id="form-title">Cuéntenos <em>su caso.</em></h2>
+      <p class="lead reveal" style="--d:2;margin:16px 0 24px">Tres pasos. Al final abrimos WhatsApp con su mensaje listo para que un abogado le responda.</p>
+      <div class="bento bento--2 reveal" style="--d:3">
+        <div class="tile tile--dark"><span class="tile__icon">{{icon:clock|icon--lg}}</span><div><h3 class="h3">24/7</h3><p>En siniestros. Consultas generales: <span class="pendiente">[horario por confirmar]</span>.</p></div></div>
+        <div class="tile tile--cream"><span class="tile__icon">{{icon:lock|icon--lg}}</span><div><h3 class="h3">Reserva</h3><p>Sus datos y su caso se tratan con total confidencialidad.</p></div></div>
       </div>
-      <form class="form col-body reveal" style="--d:2" id="form-contacto" novalidate>
-        <div class="field" data-field="nombre">
-          <label for="f-nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre">
-          <span class="field__error" id="e-nombre" aria-live="polite"></span>
-        </div>
-        <div class="field" data-field="telefono">
-          <label for="f-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
-          <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-telefono">
-          <span class="field__error" id="e-telefono" aria-live="polite"></span>
-        </div>
-        <div class="field" data-field="correo">
-          <label for="f-correo">Correo electrónico</label>
-          <input id="f-correo" name="correo" type="email" autocomplete="email" aria-describedby="e-correo">
-          <span class="field__error" id="e-correo" aria-live="polite"></span>
-        </div>
-        <div class="field">
-          <label for="f-motivo">Motivo</label>
-          <select id="f-motivo" name="motivo">
-            <option>Atención de un siniestro</option>
-            <option>Reunión comercial (aseguradoras)</option>
-            <option>Consulta general</option>
-          </select>
-        </div>
-        <fieldset class="field field--full" data-field="perfil">
-          <legend>Usted es <span class="req" aria-hidden="true">*</span></legend>
-          <div class="segmented">
-            <label><input type="radio" name="perfil" value="Aseguradora"><span>Aseguradora</span></label>
-            <label><input type="radio" name="perfil" value="Asegurado o conductor"><span>Asegurado o conductor</span></label>
-            <label><input type="radio" name="perfil" value="Empresa de transporte"><span>Empresa de transporte</span></label>
-            <label><input type="radio" name="perfil" value="Otro"><span>Otro</span></label>
+    </div>
+
+    <form class="form-card reveal" style="--d:2" id="form-contacto" novalidate>
+      <div class="form-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="form-step-count" aria-live="polite">Paso 1 de 3</p>
+
+      <div class="form-step">
+        <fieldset class="field" data-field="perfil">
+          <legend class="form-step__title">¿Quién nos escribe?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="perfil" value="Asegurado o conductor"><span>{{icon:user}}Asegurado o conductor</span></label>
+            <label class="choice"><input type="radio" name="perfil" value="Aseguradora"><span>{{icon:building}}Aseguradora</span></label>
+            <label class="choice"><input type="radio" name="perfil" value="Empresa de transporte"><span>{{icon:truck}}Empresa de transporte</span></label>
+            <label class="choice"><input type="radio" name="perfil" value="Otro"><span>{{icon:users}}Otro</span></label>
           </div>
           <span class="field__error" aria-live="polite"></span>
         </fieldset>
-        <div class="field field--full" data-field="mensaje">
-          <label for="f-mensaje">Breve descripción del caso <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="f-mensaje" name="mensaje" rows="5" required aria-describedby="h-mensaje e-mensaje"></textarea>
-          <span class="field__help" id="h-mensaje">Fecha, ciudad y qué ocurrió. No incluya datos de terceros que no sean necesarios.</span>
-          <span class="field__error" id="e-mensaje" aria-live="polite"></span>
+      </div>
+
+      <div class="form-step" hidden>
+        <p class="form-step__title">Sus datos de contacto</p>
+        <div class="form-grid">
+          <div class="field field--full" data-field="nombre">
+            <label for="f-nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre">
+            <span class="field__error" id="e-nombre" aria-live="polite"></span>
+          </div>
+          <div class="field" data-field="telefono">
+            <label for="f-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-telefono">
+            <span class="field__error" id="e-telefono" aria-live="polite"></span>
+          </div>
+          <div class="field" data-field="correo">
+            <label for="f-correo">Correo electrónico</label>
+            <input id="f-correo" name="correo" type="email" autocomplete="email" aria-describedby="e-correo">
+            <span class="field__error" id="e-correo" aria-live="polite"></span>
+          </div>
         </div>
-        <div class="field field--full" data-field="consentimiento">
-          <label class="consent"><input type="checkbox" name="consentimiento" required aria-describedby="e-consentimiento"><span>Autorizo a Abogados Nacionales S.A.S. a tratar mis datos personales para atender esta consulta, conforme a la Ley 1581 de 2012 y a su <a href="#datos">política de tratamiento de datos</a>. <span class="req">*</span></span></label>
-          <span class="field__error" id="e-consentimiento" aria-live="polite"></span>
+      </div>
+
+      <div class="form-step" hidden>
+        <p class="form-step__title">Su caso</p>
+        <div class="form-grid">
+          <div class="field field--full">
+            <label for="f-motivo">Motivo</label>
+            <select id="f-motivo" name="motivo">
+              <option>Atención de un siniestro</option>
+              <option>Reunión comercial (aseguradoras)</option>
+              <option>Consulta general</option>
+            </select>
+          </div>
+          <div class="field field--full" data-field="mensaje">
+            <label for="f-mensaje">Breve descripción <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="f-mensaje" name="mensaje" rows="5" required aria-describedby="h-mensaje e-mensaje"></textarea>
+            <span class="field__help" id="h-mensaje">Fecha, ciudad y qué ocurrió.</span>
+            <span class="field__error" id="e-mensaje" aria-live="polite"></span>
+          </div>
+          <div class="field field--full" data-field="consentimiento">
+            <label class="consent"><input type="checkbox" name="consentimiento" required aria-describedby="e-consentimiento"><span>Autorizo a Abogados Nacionales S.A.S. a tratar mis datos personales para atender esta consulta, conforme a la Ley 1581 de 2012 y a su <a href="#datos">política de tratamiento de datos</a>. <span class="req">*</span></span></label>
+            <span class="field__error" id="e-consentimiento" aria-live="polite"></span>
+          </div>
         </div>
-        <div class="field--full">
-          <button class="btn btn--lg" type="submit">{{icon:whatsapp}}Enviar por WhatsApp</button>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn btn--ghost" type="button" data-form-back hidden>{{icon:arrow-left}}Atrás</button>
+        <button class="btn" type="button" data-form-next style="margin-left:auto">Continuar{{icon:arrow}}</button>
+        <button class="btn btn--olive" type="submit" data-form-send hidden style="margin-left:auto">{{icon:whatsapp}}Enviar por WhatsApp</button>
+      </div>
+      <p class="form-status" id="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section class="section section--flush-top" id="agenda" aria-labelledby="agenda-title">
+  <div class="container">
+    <div class="bento">
+      <div class="tile tile--photo span-2 reveal" style="min-height:360px">
+        {{img:1517048676732-d65bc937f952|Reunión de trabajo|(max-width: 640px) 100vw, 50vw}}
+        <div class="tile__body"><span class="tile__tag" style="background:var(--oliva-laurel);color:var(--negro-toga)">Aseguradoras y empresas</span></div>
+      </div>
+      <div class="tile tile--cream span-2 reveal" style="--d:1">
+        <span class="tile__icon">{{icon:calendar|icon--lg}}</span>
+        <div>
+          <h2 class="h2" id="agenda-title" style="margin-bottom:12px">Agende una <em>reunión.</em></h2>
+          <p style="font-size:1rem">Presentamos a su equipo nuestro modelo de gestión de siniestros, indicadores y tarifas, en su oficina o de forma virtual.</p>
+          <p class="nota" style="margin-top:8px">Pendiente: enlace a un calendario de reservas.</p>
         </div>
-        <p class="form__status" id="form-status" role="status" hidden></p>
-      </form>
+        <div class="btn-row">
+          <a class="btn-pill btn-pill--dark" href="{{WA}}?text=Hola%2C%20quisiera%20agendar%20una%20reuni%C3%B3n%20con%20Abogados%20Nacionales." target="_blank" rel="noopener">Solicitar reunión<span class="btn-pill__circle">{{icon:arrow}}</span></a>
+          <a class="btn btn--ghost" href="{{MAIL}}?subject=Solicitud%20de%20reuni%C3%B3n">{{icon:mail}}Correo</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="agenda" aria-labelledby="agenda-title">
+<section class="section section--flush-top" id="datos" aria-labelledby="datos-title">
   <div class="container">
-    <div class="grid-12 split">
-      <div class="split__media">
-        <div class="tile tile--wide media-reveal">{{img:1564846824194-346b7871b855|Firma de documentos en una reunión|(max-width: 1100px) 560px, 40vw}}</div>
+    <div class="tile reveal" style="max-width:860px">
+      <span class="tile__tag" style="align-self:flex-start">Habeas data</span>
+      <div>
+        <h2 class="h3" id="datos-title">Política de tratamiento de datos personales</h2>
+        <p style="margin-top:10px">Abogados Nacionales S.A.S. trata los datos personales que usted suministra únicamente para atender su consulta y prestar los servicios solicitados, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013. Usted puede conocer, actualizar, rectificar y suprimir sus datos escribiendo a <a href="{{MAIL}}">{{MAIL_TXT}}</a>.</p>
+        <p class="nota" style="margin-top:8px">Pendiente: texto completo de la política, revisado por la firma.</p>
       </div>
-      <div class="split__body">
-        <p class="eyebrow reveal">Aseguradoras y empresas</p>
-        <h2 class="h2 reveal" style="--d:1" id="agenda-title">Agende una <em>reunión</em></h2>
-        <p class="lead reveal" style="--d:2">Presentamos a su equipo nuestro modelo de gestión de siniestros, indicadores y tarifas, en su oficina o de forma virtual.</p>
-        <div class="btn-row reveal" style="--d:3; margin-top: var(--s-4)">
-          <a class="btn btn--lg" href="{{WA}}?text=Hola%2C%20quisiera%20agendar%20una%20reuni%C3%B3n%20con%20Abogados%20Nacionales." target="_blank" rel="noopener">{{icon:calendar}}Solicitar reunión</a>
-          <a class="btn btn--ghost btn--lg" href="{{MAIL}}?subject=Solicitud%20de%20reuni%C3%B3n">{{icon:mail}}Escribir un correo</a>
-        </div>
-        <p class="nota-pendiente reveal" style="--d:4; margin-top: var(--s-2)">Pendiente: enlace a un calendario de reservas (por ejemplo, Calendly o Google Calendar).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--parchment section--tight" id="datos" aria-labelledby="datos-title">
-  <div class="container">
-    <div class="measure">
-      <p class="eyebrow">Habeas data</p>
-      <h2 class="h3" id="datos-title">Política de tratamiento de datos personales</h2>
-      <p class="muted" style="margin-top: var(--s-2)">Abogados Nacionales S.A.S. trata los datos personales que usted suministra únicamente para atender su consulta y prestar los servicios solicitados, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013. Usted puede conocer, actualizar, rectificar y suprimir sus datos escribiendo a <a href="{{MAIL}}">{{MAIL_TXT}}</a>.</p>
-      <p class="nota-pendiente">Pendiente: texto completo de la política, revisado por la firma.</p>
     </div>
   </div>
 </section>

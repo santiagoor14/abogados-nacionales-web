@@ -30,35 +30,30 @@ En el sitio, los textos pendientes aparecen entre [corchetes], subrayados con pu
 - Política de tratamiento de datos completa (Ley 1581 de 2012).
 - Enlace de agenda (Calendly, Google Calendar u otro) para "Agendar una reunión".
 
-## 4. Marca
-- **El manual de marca está desactualizado.** Describe el logo anterior (letras negras condensadas, laurel oliva y mazo). El sitio usa el logo nuevo (serif verde y laurel dorado). Hay que actualizar el manual con la paleta nueva:
-  - Marfil `#FCF6F0`
-  - Papel `#FFFDF9`
-  - Verde Laurel `#2B3E07`
-  - Verde Noche `#151E06`
-  - Oro Laurel `#B18D4B`
-  - Oro Profundo `#7E5D1C`
-  - Oro Claro `#D2B279`
-  - Texto `#343A2A`
-  - Línea `#E7DCC6`
-- **Logo en negativo provisional.** `assets/brand/logo-negativo.png` se obtuvo recoloreando las letras del original a marfil; el laurel no se modificó. La firma debe aprobarlo o enviar la versión oficial.
+## 4. Marca (V2)
+- **Paleta.** La V2 usa la paleta oficial del manual de marca: Negro Toga `#050404`, Oliva Laurel `#A09746`, Oliva Claro `#B0A863`, Crema Pergamino `#E8E4BF`, Madera Mazo `#79553B`, Madera Oscura `#4F3419`, Gris Plata `#8B8A88` y Fondo `#FBFAF4`. Se respetan las reglas de contraste del manual: el Oliva nunca va como texto sobre fondo claro.
+- **Logo.** Se usa el logo nuevo (serif verde y laurel dorado) sin modificarlo. Sus letras verdes no forman parte de la paleta del manual: conviene que la firma confirme cuál es el logo oficial y actualice el manual.
+- **Diferencias con el manual.** El manual pide radio de 2 px y prohíbe degradados. La V2 sigue las referencias modernas: bloques con radio de 24 a 32 px y botones en píldora. Los únicos degradados son velos oscuros sobre fotografías, para que el texto se lea.
+- **Tipografía (V2).** Clash Display para titulares y Satoshi para textos, ambas de Fontshare (licencia gratuita, uso comercial permitido). Sustituyen a Oswald y Montserrat del manual, que debería actualizarse.
+- **Logo en negativo provisional.** `assets/brand/logo-negativo.png` (pie de página) se obtuvo recoloreando las letras del original a marfil. Requiere aprobación de la firma.
 - **Favicon provisional.** `assets/brand/favicon.png` es un recorte del laurel. Requiere aprobación.
-- **Logo en vector.** Pedir el logo en SVG o PDF vectorial: el actual es una imagen de 2000 px.
+- **Logo en vector.** Pedir el logo en SVG o PDF vectorial.
 
 ## 5. Fotografías (de stock, para reemplazar)
 Imágenes de Unsplash, de uso libre según su licencia, cargadas desde su CDN. Lo ideal es reemplazarlas por una sesión de fotos propia: equipo, oficina en el Prado Office Center y audiencias.
 
 | Uso | ID de Unsplash |
 |---|---|
-| Retrato del inicio (persona de stock, no es de la firma) | `photo-1637589267610-6c66fc2a086b` |
+| Retrato del inicio (persona de stock, no es de la firma) | `photo-1665224752136-4dbe2dfc8195` |
 | Reunión de trabajo | `photo-1517048676732-d65bc937f952` |
 | Firma de un acuerdo | `photo-1564846824194-346b7871b855` |
 | Ciudad de noche | `photo-1642854436838-e439e2ec396e` |
 | Biblioteca jurídica | `photo-1619771699034-fec6b1aabde3` |
 
-**Importante:** el retrato del inicio es una persona de stock. No debe presentarse como miembro de la firma; reemplácelo por una foto real antes de publicar.
+**Importante:** el retrato del hero del inicio es una persona de stock. No debe presentarse como miembro de la firma; reemplácelo por una foto real antes de publicar.
 
 ## 6. Técnico
+- **Funciones interactivas (V2).** Tarjeta de orientación del inicio, diálogo de emergencia 24/7, calculadora de abogados (modelo 1:10), recorrido del método, guía interactiva tras un accidente, selector de cobertura, filtro del equipo y formulario de 3 pasos. Todas abren WhatsApp con el mensaje armado; ninguna guarda datos.
 - **Formulario.** Hoy arma un mensaje de WhatsApp con los datos. Si se quiere guardar cada consulta, conectarlo a un servicio (Formspree, Netlify Forms o un CRM).
 - **Antes de publicar:**
   - descargar las fotos y servirlas desde el propio dominio, en WebP;
