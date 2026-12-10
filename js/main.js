@@ -26,6 +26,21 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Parallax suave (lema gigante del hero) ---------- */
+  var para = $$("[data-parallax]");
+  if (para.length && !reduced) {
+    var pTick = false;
+    var runPara = function () {
+      para.forEach(function (el) {
+        var f = parseFloat(el.getAttribute("data-parallax")) || 0.1;
+        el.style.transform = "translate3d(" + (-window.scrollY * f) + "px, " + (window.scrollY * f * 0.6) + "px, 0)";
+      });
+      pTick = false;
+    };
+    window.addEventListener("scroll", function () { if (!pTick) { pTick = true; requestAnimationFrame(runPara); } }, { passive: true });
+    runPara();
+  }
+
   /* ---------- Revelados y contadores ---------- */
   var items = $$(".reveal, [data-count]");
   function countUp(el) {
