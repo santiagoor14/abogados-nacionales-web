@@ -9,12 +9,12 @@
 <meta name="theme-color" content="#050404">
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&amp;f[]=satoshi@400,500,700&amp;display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=2">
-<link rel="stylesheet" href="css/main.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Marcellus&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css?v=3">
+<link rel="stylesheet" href="css/main.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -57,22 +57,22 @@
 <section class="framed on-dark stage stage--simple" aria-labelledby="hero-title">
   <div class="container stage__grid">
     <div class="stage__copy">
-      <span class="kicker load" style="--d:0">Soluciones para aseguradoras</span>
-      <h1 class="hero-title load" id="hero-title" style="--d:1">Su cartera de siniestros, <em>gestionada de principio a fin.</em></h1>
-      <p class="lead load" style="--d:2">Asumimos los procesos penales derivados de siniestros de tránsito con los indicadores, las plataformas y los tiempos de su compañía.</p>
+      <span class="kicker load" style="--d:0">Aseguradoras</span>
+      <h1 class="hero-title load" id="hero-title" style="--d:1">Su cartera, <em>de principio a fin.</em></h1>
+      <p class="lead load" style="--d:2">Con sus indicadores, sus plataformas y sus tiempos.</p>
       <div class="btn-row load" style="--d:3">
         <a class="btn-pill" href="contacto.html#agenda">Agendar una reunión<span class="btn-pill__circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></a>
         <a class="btn btn--ghost" href="#calc">Calcular su equipo</a>
       </div>
     </div>
-    <div class="stage__side">
-      <div class="bento bento--2">
-        <div class="tile tile--olive load" style="--d:2"><span class="big">1:10</span><p><strong>Un abogado</strong> por cada 10 siniestros</p></div>
-        <div class="tile load" style="--d:3"><span class="big" style="color:var(--negro-toga)">SLA</span><p>Cumplimiento estricto de los acuerdos de servicio</p></div>
-        <div class="tile tile--cream load" style="--d:4"><span class="big">24/7</span><p>Acompañamiento al asegurado y al conductor</p></div>
-        <div class="tile tile--wood load" style="--d:5"><span class="big" style="color:var(--blanco)">100%</span><p>De las actuaciones registradas en sus plataformas</p></div>
-      </div>
-      <p class="nota load" style="--d:6;margin-top:10px">Indicadores pendientes de confirmación por la firma.</p>
+    <div class="stage__side load" style="--d:3">
+      <ul class="kpis">
+        <li><strong>1:10</strong><span>Abogado por cada 10 siniestros</span></li>
+        <li><strong>SLA</strong><span>Acuerdos de servicio cumplidos</span></li>
+        <li><strong>24/7</strong><span>Atención al asegurado</span></li>
+        <li><strong>100%</strong><span>Actuaciones en sus plataformas</span></li>
+      </ul>
+      <p class="nota" style="margin-top:12px">Indicadores por confirmar.</p>
     </div>
   </div>
 </section>
@@ -82,23 +82,23 @@
     <div class="section-head">
       <div>
         <span class="kicker reveal">Calculadora</span>
-        <h2 class="h2 reveal" style="--d:1" id="calc-title">¿Cuántos abogados tendría <em>su cartera?</em></h2>
+        <h2 class="h2 reveal" style="--d:1" id="calc-title">Su equipo <em>asignado</em></h2>
       </div>
-      <p class="lead reveal" style="--d:2">Mueva el control según los siniestros activos de su compañía. El equipo se asigna con nuestro modelo de un abogado por cada 10 siniestros.</p>
+      <p class="lead reveal" style="--d:2">Modelo de un abogado por cada 10 siniestros.</p>
     </div>
     <div class="calc reveal" style="--d:2">
       <div class="calc__input">
-        <label for="calc-range">Siniestros activos en su cartera</label>
-        <div class="calc__value"><span data-out="n">80</span><small>siniestros</small></div>
+        <label for="calc-range">Siniestros activos</label>
+        <div class="calc__value"><span data-out="n">80</span></div>
         <input class="range" id="calc-range" type="range" min="10" max="500" step="10" value="80">
         <div class="range-scale" aria-hidden="true"><span>10</span><span>250</span><span>500</span></div>
-        <p class="nota">Estimación orientativa. La propuesta definitiva depende de la complejidad y la ubicación de los casos.</p>
+        <p class="nota">Estimación orientativa.</p>
         <a class="btn-pill btn-pill--dark" data-out="cta" href="https://wa.me/573000000000" target="_blank" rel="noopener">Solicitar propuesta<span class="btn-pill__circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
       </div>
       <div class="calc__out">
-        <div class="tile tile--dark"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><div><span class="big" data-out="abogados">8</span><p>abogados asignados a su cartera</p></div></div>
-        <div class="tile tile--olive"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10Z"/></svg></span><div><span class="big" data-out="victimas">40</span><p>contactos de seguimiento a víctimas al mes</p></div></div>
-        <div class="tile tile--cream span-2"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><div><h3 class="h3">Comité mensual e informes en Power BI</h3><p>Su equipo conoce cada mes el estado y la exposición de toda la cartera.</p></div></div>
+        <div class="tile tile--dark"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><div><span class="big" data-out="abogados">8</span><p>abogados asignados</p></div></div>
+        <div class="tile"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10Z"/></svg></span><div><span class="big" style="color:var(--negro-toga)" data-out="victimas">40</span><p>seguimientos a víctimas al mes</p></div></div>
+        <div class="tile tile--soft span-2"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><div><h3 class="h3">Comité mensual y Power BI</h3></div></div>
       </div>
     </div>
   </div>
@@ -108,101 +108,99 @@
   <div class="container" data-tabs>
     <div class="section-head">
       <div>
-        <span class="kicker reveal">Cuatro frentes</span>
-        <h2 class="h2 reveal" style="--d:1" id="sol-title">Lo que su compañía <em>recibe.</em></h2>
+        <span class="kicker reveal">Servicio</span>
+        <h2 class="h2 reveal" style="--d:1" id="sol-title">Lo que <em>recibe</em></h2>
       </div>
     </div>
     <div class="segtabs reveal" role="tablist" aria-label="Soluciones para aseguradoras">
-      <button role="tab" id="tab-1" aria-controls="panel-1">Gestión de siniestros</button>
-      <button role="tab" id="tab-2" aria-controls="panel-2">Ahorro en liquidaciones</button>
-      <button role="tab" id="tab-3" aria-controls="panel-3">Reportes y plataformas</button>
-      <button role="tab" id="tab-4" aria-controls="panel-4">Atención al asegurado</button>
+      <button role="tab" id="tab-1" aria-controls="panel-1">Gestión</button>
+      <button role="tab" id="tab-2" aria-controls="panel-2">Ahorro</button>
+      <button role="tab" id="tab-3" aria-controls="panel-3">Reportes</button>
+      <button role="tab" id="tab-4" aria-controls="panel-4">Asegurado</button>
     </div>
     <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
-      <div class="panel__main"><span class="big">1:10</span><div><h3 class="h3">Del reporte al cierre</h3><p>Recibimos el caso, atendemos al asegurado y recogemos la evidencia del accidente. Después definimos la estrategia y llevamos el proceso penal hasta su terminación.</p></div></div>
+      <div class="panel__main"><span class="big">1:10</span><div><h3 class="h3">Del reporte al cierre</h3><p>Un responsable por caso, hasta la terminación del proceso.</p></div></div>
       <ul class="checks">
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Análisis del caso</strong><span>Sobre la información cargada en las plataformas de la aseguradora.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Seguimiento a la víctima</strong><span>Contacto cada dos meses para mantener abierta la vía del acuerdo.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Acuerdos de nivel de servicio</strong><span>Cumplimiento estricto de los SLA pactados.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Menor tiempo de vida del siniestro</strong><span>Cada actuación orientada a un cierre oportuno.</span></div></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Análisis en sus plataformas</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Seguimiento a la víctima cada dos meses</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Cumplimiento de SLA</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Menor vida del siniestro</strong></li>
       </ul>
     </div>
     <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
-      <div class="panel__main"><span class="big">$</span><div><h3 class="h3">Conciliar antes de litigar</h3><p>Promovemos acuerdos en las primeras etapas del proceso. Así evitamos indemnizaciones altas y los costos de un litigio largo.</p></div></div>
+      <div class="panel__main"><span class="big">$</span><div><h3 class="h3">Conciliar antes de litigar</h3><p>Acuerdos tempranos, indemnizaciones menores.</p></div></div>
       <ul class="checks">
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Conciliaciones y transacciones</strong><span>Siempre con autorización previa de la aseguradora.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Oferta motivada</strong><span>Con avalúo técnico de daños y perjuicios.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Acuerdos de confidencialidad</strong><span>Protegen a la compañía y a su asegurado.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Negociación con la Fiscalía</strong><span>Para terminar el proceso por las vías que la ley permite.</span></div></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Conciliación con autorización previa</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Oferta motivada con avalúo</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Acuerdos de confidencialidad</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Negociación con la Fiscalía</strong></li>
       </ul>
     </div>
     <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
-      <div class="panel__main"><span class="big">100%</span><div><h3 class="h3">Información siempre al día</h3><p>Registramos cada actuación y cargamos las piezas procesales a tiempo. Su equipo conoce en todo momento la exposición de la compañía.</p></div></div>
+      <div class="panel__main"><span class="big">100%</span><div><h3 class="h3">Información al día</h3><p>Su equipo conoce la exposición en todo momento.</p></div></div>
       <ul class="checks">
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Iberosam y FollowUp</strong><span>Registro oportuno de actuaciones y documentos.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Tableros en Power BI</strong><span>Informes automatizados para su gerencia.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Comités mensuales</strong><span>Informes de cierre y revisión de la cartera.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Control de plazos</strong><span>Alertas y recordatorios de cada término procesal.</span></div></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Iberosam y FollowUp</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Tableros en Power BI</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Comités mensuales</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Control de plazos</strong></li>
       </ul>
     </div>
     <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
-      <div class="panel__main"><span class="big">24/7</span><div><h3 class="h3">Un servicio que cuida su marca</h3><p>Cada asegurado recibe un trato cercano, con un abogado asignado y apoyo psicológico cuando lo necesita.</p></div></div>
+      <div class="panel__main"><span class="big">24/7</span><div><h3 class="h3">Un servicio que cuida su marca</h3><p>Trato cercano y abogado asignado.</p></div></div>
       <ul class="checks">
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Abogado asignado</strong><span>Con datos de contacto directos.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Sesiones psicológicas virtuales</strong><span>Para el asegurado y el conductor.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Entrega definitiva del vehículo</strong><span>Trámite ágil ante la autoridad competente.</span></div></li>
-        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><div><strong>Encuesta de satisfacción</strong><span>Y plan de resarcimiento cuando corresponde.</span></div></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Contacto directo con su abogado</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Apoyo psicológico virtual</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Entrega definitiva del vehículo</strong></li>
+        <li><span class="icon-wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg></span><strong>Encuesta de satisfacción</strong></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="framed on-olive section" aria-labelledby="flujo-title">
+<section class="section section--flush-top" aria-labelledby="flujo-title">
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="kicker reveal">Flujo de trabajo</span>
-        <h2 class="h2 reveal" style="--d:1" id="flujo-title">Del reporte <em>al informe de cierre.</em></h2>
+        <span class="kicker reveal">Flujo</span>
+        <h2 class="h2 reveal" style="--d:1" id="flujo-title">Del reporte <em>al cierre</em></h2>
       </div>
-      <p class="reveal" style="--d:2;font-weight:500">Cinco momentos, un solo responsable por caso y visibilidad completa para su equipo.</p>
     </div>
     <ol class="bento bento--5">
-      <li class="statcard reveal"><span class="statcard__num">01</span><span class="statcard__label"><strong>Reporte</strong>Recibimos el siniestro y asignamos abogado.</span></li>
-      <li class="statcard reveal" style="--d:1"><span class="statcard__num">02</span><span class="statcard__label"><strong>Atención inicial</strong>Contacto con el asegurado y recolección de evidencia.</span></li>
-      <li class="statcard statcard--dark reveal" style="--d:2"><span class="statcard__num">03</span><span class="statcard__label"><strong>Estrategia</strong>Ruta procesal y exposición económica.</span></li>
-      <li class="statcard reveal" style="--d:3"><span class="statcard__num">04</span><span class="statcard__label"><strong>Conciliación</strong>Oferta motivada, previa autorización de la compañía.</span></li>
-      <li class="statcard reveal" style="--d:4"><span class="statcard__num">05</span><span class="statcard__label"><strong>Cierre e informe</strong>Terminación del proceso e informe para su comité.</span></li>
+      <li class="statcard reveal"><span class="statcard__num">01</span><span class="statcard__label"><strong>Reporte</strong>Asignación de abogado</span></li>
+      <li class="statcard reveal" style="--d:1"><span class="statcard__num">02</span><span class="statcard__label"><strong>Atención</strong>Asegurado y evidencia</span></li>
+      <li class="statcard statcard--dark reveal" style="--d:2"><span class="statcard__num">03</span><span class="statcard__label"><strong>Estrategia</strong>Ruta y exposición</span></li>
+      <li class="statcard reveal" style="--d:3"><span class="statcard__num">04</span><span class="statcard__label"><strong>Conciliación</strong>Oferta motivada</span></li>
+      <li class="statcard reveal" style="--d:4"><span class="statcard__num">05</span><span class="statcard__label"><strong>Cierre</strong>Informe al comité</span></li>
     </ol>
   </div>
 </section>
 
-<section class="section" aria-labelledby="int-title">
+<section class="section section--flush-top" aria-labelledby="int-title">
   <div class="container">
     <div class="section-head">
       <div>
         <span class="kicker reveal">Integración</span>
-        <h2 class="h2 reveal" style="--d:1" id="int-title">Trabajamos dentro de <em>su operación.</em></h2>
+        <h2 class="h2 reveal" style="--d:1" id="int-title">Dentro de <em>su operación</em></h2>
       </div>
-      <p class="lead reveal" style="--d:2">No le pedimos a su equipo que cambie de herramientas: nos adaptamos a sus plataformas, sus formatos y sus comités.</p>
     </div>
     <div class="bento">
       <div class="tile tile--photo span-2 row-2 reveal">
         <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=1200" srcset="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=480 480w, https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=1800 1800w" sizes="(max-width: 640px) 100vw, 50vw" alt="Reunión de trabajo con documentos sobre la mesa" loading="lazy" decoding="async">
-        <div class="tile__body"><h3 class="h3">Comités mensuales con su equipo</h3><p>Revisión de la cartera, casos críticos y cierres del mes.</p></div>
+        <div class="tile__body"><h3 class="h3">Comités mensuales</h3></div>
       </div>
-      <div class="tile tile--dark reveal" style="--d:1"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><h3 class="h3">Iberosam</h3><p>Actuaciones y piezas procesales cargadas a tiempo.</p></div></div>
-      <div class="tile reveal" style="--d:2"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span><div><h3 class="h3">FollowUp</h3><p>Seguimiento de cada siniestro y sus plazos.</p></div></div>
-      <div class="tile tile--cream reveal" style="--d:3"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><div><h3 class="h3">Power BI</h3><p>Tableros e informes automatizados para su gerencia.</p></div></div>
-      <div class="tile tile--wood reveal" style="--d:4"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3 class="h3">SLA</h3><p>Tiempos de respuesta pactados y medidos.</p></div></div>
+      <div class="tile reveal" style="--d:1"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><h3 class="h3">Iberosam</h3></div>
+      <div class="tile reveal" style="--d:2"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span><h3 class="h3">FollowUp</h3></div>
+      <div class="tile tile--dark reveal" style="--d:3"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/></svg></span><h3 class="h3">Power BI</h3></div>
+      <div class="tile tile--soft reveal" style="--d:4"><span class="tile__icon"><svg class="icon icon--lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 class="h3">SLA</h3></div>
     </div>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="container footer-cta">
-    <h2 class="hero-title reveal">Hable hoy con <em>un abogado.</em></h2>
+    <h2 class="hero-title reveal">Hable hoy con <em>un abogado</em></h2>
     <div class="footer-cta__side reveal" style="--d:1">
-      <p>Un abogado especializado le responde con reserva absoluta, todos los días.</p>
+      <p>Reserva absoluta, todos los días.</p>
       <div class="btn-row">
         <a class="btn-pill" href="https://wa.me/573000000000" target="_blank" rel="noopener">Escríbanos por WhatsApp<span class="btn-pill__circle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
         <a class="btn btn--ghost-dark" href="tel:+576050000000"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
@@ -212,7 +210,6 @@
   <div class="container footer-main">
     <div class="footer-brand">
       <img src="assets/brand/logo-negativo.png" alt="Abogados Nacionales — éticos y efectivos" width="720" height="210" loading="lazy">
-      <p>Defensa penal y conciliación en siniestros de tránsito para aseguradoras, asegurados y empresas de transporte.</p>
     </div>
     <div>
       <h2>Navegación</h2>
@@ -247,7 +244,7 @@
   <div class="sos-dialog__head">
     <div>
       <h2 class="h3" id="sos-title">¿Tuvo un accidente ahora?</h2>
-      <p class="small" style="margin:0">Mantenga la calma. Siga estos pasos y escríbanos.</p>
+      <p class="small" style="margin:0">Siga estos pasos y escríbanos.</p>
     </div>
     <button class="close-btn" type="button" data-close-dialog aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
@@ -262,7 +259,7 @@
       <a class="btn btn--olive" href="https://wa.me/573000000000?text=Hola%2C%20acabo%20de%20tener%20un%20accidente%20y%20necesito%20un%20abogado." target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2Z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .9-.6 1.8-1.6 2-.9.2-2.2 0-4-1.1-1.9-1.2-3-2.9-3.3-3.6-.5-1-.5-2.3.3-3.2Z"/></svg>WhatsApp ahora</a>
       <a class="btn" href="tel:+576050000000"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar 24/7</a>
     </div>
-    <p class="nota" style="margin-top:14px">Orientación general. Cada caso requiere asesoría específica. <a href="asistencia.html">Ver la guía completa</a>.</p>
+    <p class="nota" style="margin-top:14px">Orientación general. <a href="asistencia.html#guia">Ver la guía</a></p>
   </div>
 </dialog>
 
@@ -271,6 +268,6 @@
   <a class="btn btn--olive" href="https://wa.me/573000000000" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5 5 16.3A8.5 8.5 0 1 1 8 19.2Z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .9-.6 1.8-1.6 2-.9.2-2.2 0-4-1.1-1.9-1.2-3-2.9-3.3-3.6-.5-1-.5-2.3.3-3.2Z"/></svg>WhatsApp</a>
   <button class="btn btn--cream" type="button" data-sos><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14v-3H5z"/><path d="M12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4"/></svg>Emergencia</button>
 </div>
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>

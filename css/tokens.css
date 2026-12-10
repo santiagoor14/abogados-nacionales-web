@@ -1,7 +1,7 @@
 /* ==========================================================================
    Abogados Nacionales — Tokens V2
    Paleta: manual de marca oficial (Negro Toga, Oliva, Madera, Crema).
-   Estilo: referencias modernas — bloques redondeados, bento, píldoras.
+   Estilo V3: clásico refinado — filetes finos, esquinas pequeñas, Marcellus + Jost.
    Contraste (manual): Oliva Laurel NUNCA como texto sobre claro (2,9:1).
    ========================================================================== */
 
@@ -30,22 +30,22 @@
   --oliva-sombra: #8C843B;    /* Hover de bloques Oliva */
 
   /* ---- Tipografía ---- */
-  --font-display: "Clash Display", "Satoshi", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Marcellus", "Trajan Pro", Georgia, serif;
+  --font-sans: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
 
-  --fs-hero: clamp(2.5rem, 1.5rem + 3.4vw, 4.6rem);
-  --fs-h1: clamp(2.4rem, 1.5rem + 3.4vw, 4.6rem);
-  --fs-h2: clamp(2rem, 1.4rem + 2.3vw, 3.5rem);
-  --fs-h3: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
-  --fs-big-num: clamp(2.8rem, 2rem + 2.6vw, 4.4rem);
+  --fs-hero: clamp(2.3rem, 1.6rem + 2.4vw, 4rem);
+  --fs-h1: clamp(2.2rem, 1.6rem + 2.2vw, 3.6rem);
+  --fs-h2: clamp(1.85rem, 1.4rem + 1.5vw, 2.9rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+  --fs-big-num: clamp(2.4rem, 1.8rem + 2vw, 3.6rem);
   --fs-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
   --fs-body: 1.0625rem;
   --fs-small: 0.9375rem;
-  --fs-label: 0.78rem;
+  --fs-label: 0.75rem;
 
-  --lh-display: 1.02;
-  --lh-heading: 1.08;
-  --lh-body: 1.65;
+  --lh-display: 1.1;
+  --lh-heading: 1.15;
+  --lh-body: 1.7;
 
   /* ---- Espacio ---- */
   --s-1: 0.5rem;
@@ -63,10 +63,10 @@
   --gap: clamp(0.75rem, 0.5rem + 0.6vw, 1.125rem);
 
   /* ---- Forma ---- */
-  --r-xs: 10px;
-  --r-sm: 16px;
-  --r-md: 24px;
-  --r-lg: 32px;
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
   --r-pill: 999px;
 
   /* ---- Movimiento ---- */

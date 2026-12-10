@@ -30,11 +30,11 @@ En el sitio, los textos pendientes aparecen entre [corchetes], subrayados con pu
 - Política de tratamiento de datos completa (Ley 1581 de 2012).
 - Enlace de agenda (Calendly, Google Calendar u otro) para "Agendar una reunión".
 
-## 4. Marca (V2)
+## 4. Marca (V3)
 - **Paleta.** La V2 usa la paleta oficial del manual de marca: Negro Toga `#050404`, Oliva Laurel `#A09746`, Oliva Claro `#B0A863`, Crema Pergamino `#E8E4BF`, Madera Mazo `#79553B`, Madera Oscura `#4F3419`, Gris Plata `#8B8A88` y Fondo `#FBFAF4`. Se respetan las reglas de contraste del manual: el Oliva nunca va como texto sobre fondo claro.
 - **Logo.** Se usa el logo nuevo (serif verde y laurel dorado) sin modificarlo. Sus letras verdes no forman parte de la paleta del manual: conviene que la firma confirme cuál es el logo oficial y actualice el manual.
-- **Diferencias con el manual.** El manual pide radio de 2 px y prohíbe degradados. La V2 sigue las referencias modernas: bloques con radio de 24 a 32 px y botones en píldora. Los únicos degradados son velos oscuros sobre fotografías, para que el texto se lea.
-- **Tipografía (V2).** Clash Display para titulares y Satoshi para textos, ambas de Fontshare (licencia gratuita, uso comercial permitido). Sustituyen a Oswald y Montserrat del manual, que debería actualizarse.
+- **Diferencias con el manual.** La V3 vuelve a esquinas pequeñas (2 a 8 px) y filetes finos, cerca del manual. Los únicos degradados son velos oscuros sobre fotografías, para que el texto se lea.
+- **Tipografía (V3).** Marcellus para titulares (capitales romanas, en la línea del logo) y Jost para textos y etiquetas, ambas de Google Fonts con licencia libre (OFL). Sustituyen a Oswald y Montserrat del manual, que debería actualizarse.
 - **Logo en negativo provisional.** `assets/brand/logo-negativo.png` (pie de página) se obtuvo recoloreando las letras del original a marfil. Requiere aprobación de la firma.
 - **Favicon provisional.** `assets/brand/favicon.png` es un recorte del laurel. Requiere aprobación.
 - **Logo en vector.** Pedir el logo en SVG o PDF vectorial.

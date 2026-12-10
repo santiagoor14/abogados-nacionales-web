@@ -1,4 +1,4 @@
-"""Genera las páginas estáticas V2: inserta cabecera, menú, diálogo 24/7, pie e iconos.
+"""Genera las páginas estáticas V3: inserta cabecera, menú, diálogo 24/7, pie e iconos.
 Uso (desde la carpeta abogados-nacionales):  python3 _fuente/build.py .
 """
 import re, sys, pathlib
@@ -75,12 +75,12 @@ def head(title, desc):
 <meta name="theme-color" content="#050404">
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&amp;f[]=satoshi@400,500,700&amp;display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=2">
-<link rel="stylesheet" href="css/main.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Marcellus&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css?v=3">
+<link rel="stylesheet" href="css/main.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>"""
 
@@ -124,9 +124,9 @@ def footer():
     return f"""</main>
 <footer class="site-footer">
   <div class="container footer-cta">
-    <h2 class="hero-title reveal">Hable hoy con <em>un abogado.</em></h2>
+    <h2 class="hero-title reveal">Hable hoy con <em>un abogado</em></h2>
     <div class="footer-cta__side reveal" style="--d:1">
-      <p>Un abogado especializado le responde con reserva absoluta, todos los días.</p>
+      <p>Reserva absoluta, todos los días.</p>
       <div class="btn-row">
         <a class="btn-pill" href="{WA}" target="_blank" rel="noopener">Escríbanos por WhatsApp<span class="btn-pill__circle">{icon("arrow")}</span></a>
         <a class="btn btn--ghost-dark" href="{TEL}">{icon("phone")}Llamar</a>
@@ -136,7 +136,6 @@ def footer():
   <div class="container footer-main">
     <div class="footer-brand">
       <img src="assets/brand/logo-negativo.png" alt="Abogados Nacionales — éticos y efectivos" width="720" height="210" loading="lazy">
-      <p>Defensa penal y conciliación en siniestros de tránsito para aseguradoras, asegurados y empresas de transporte.</p>
     </div>
     <div>
       <h2>Navegación</h2>
@@ -171,7 +170,7 @@ def footer():
   <div class="sos-dialog__head">
     <div>
       <h2 class="h3" id="sos-title">¿Tuvo un accidente ahora?</h2>
-      <p class="small" style="margin:0">Mantenga la calma. Siga estos pasos y escríbanos.</p>
+      <p class="small" style="margin:0">Siga estos pasos y escríbanos.</p>
     </div>
     <button class="close-btn" type="button" data-close-dialog aria-label="Cerrar">{icon("x")}</button>
   </div>
@@ -186,7 +185,7 @@ def footer():
       <a class="btn btn--olive" href="{WA}?text=Hola%2C%20acabo%20de%20tener%20un%20accidente%20y%20necesito%20un%20abogado." target="_blank" rel="noopener">{icon("whatsapp")}WhatsApp ahora</a>
       <a class="btn" href="{TEL}">{icon("phone")}Llamar 24/7</a>
     </div>
-    <p class="nota" style="margin-top:14px">Orientación general. Cada caso requiere asesoría específica. <a href="asistencia.html">Ver la guía completa</a>.</p>
+    <p class="nota" style="margin-top:14px">Orientación general. <a href="asistencia.html#guia">Ver la guía</a></p>
   </div>
 </dialog>
 
@@ -195,7 +194,7 @@ def footer():
   <a class="btn btn--olive" href="{WA}" target="_blank" rel="noopener">{icon("whatsapp")}WhatsApp</a>
   <button class="btn btn--cream" type="button" data-sos>{icon("siren")}Emergencia</button>
 </div>
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>
 """
