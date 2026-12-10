@@ -7,8 +7,9 @@
 
 :root {
   /* ---- Paleta principal (manual de marca) ---- */
-  --negro-toga: #050404;      /* Texto principal, secciones oscuras */
-  --oliva-laurel: #A09746;    /* Color de identidad: bloques, botón sobre negro */
+  --negro-toga: #050404;      /* Texto principal */
+  --oliva-noche: #2E3024;     /* Superficie oscura corporativa (reemplaza al negro en fondos): crema encima 10,4:1 */
+  --oliva-laurel: #857D35;    /* Oliva corporativo (V3.1, 15 % más oscuro que el del logo): acciones y acentos. Texto negro encima 4,9:1 */
   --oliva-claro: #B0A863;     /* Cifras y acentos sobre negro — 8,4:1 */
   --crema: #E8E4BF;           /* Crema Pergamino: tarjetas de alivio, bordes */
   --madera: #79553B;          /* Madera Mazo: acentos y enlaces sobre claro — 6,3:1 */
@@ -20,14 +21,15 @@
   --blanco: #FFFFFF;
   --texto-cuerpo: #3A3530;
   --texto-suave: #5A534B;
-  --carbon: #1A1714;          /* Superficie sobre negro (campos del manual) */
-  --carbon-2: #24201C;
+  --carbon: #383A2D;          /* Superficie sobre Oliva Noche */
+  --carbon-2: #42443A;
 
   /* ---- Derivados funcionales ---- */
   --linea: #E6E1D2;
   --linea-oscuro: rgba(232, 228, 191, 0.14);
   --crema-suave: #F3F0DD;
-  --oliva-sombra: #8C843B;    /* Hover de bloques Oliva */
+  --oliva-sombra: #6F6829;    /* Hover de bloques Oliva */
+  --texto-oscuro-suave: rgba(232, 228, 191, 0.72); /* Texto secundario sobre Oliva Noche */
 
   /* ---- Tipografía ---- */
   --font-display: "Marcellus", "Trajan Pro", Georgia, serif;

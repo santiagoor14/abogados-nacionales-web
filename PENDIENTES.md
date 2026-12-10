@@ -31,7 +31,7 @@ En el sitio, los textos pendientes aparecen entre [corchetes], subrayados con pu
 - Enlace de agenda (Calendly, Google Calendar u otro) para "Agendar una reunión".
 
 ## 4. Marca (V3)
-- **Paleta.** La V2 usa la paleta oficial del manual de marca: Negro Toga `#050404`, Oliva Laurel `#A09746`, Oliva Claro `#B0A863`, Crema Pergamino `#E8E4BF`, Madera Mazo `#79553B`, Madera Oscura `#4F3419`, Gris Plata `#8B8A88` y Fondo `#FBFAF4`. Se respetan las reglas de contraste del manual: el Oliva nunca va como texto sobre fondo claro.
+- **Paleta (ajustada).** Base del manual de marca con dos ajustes corporativos: Oliva Laurel oscurecido a `#857D35` (antes `#A09746`) y un tono nuevo, **Oliva Noche `#2E3024`**, que reemplaza al Negro Toga en fondos oscuros, botones y titulares. El Negro Toga `#050404` queda solo para el texto sobre botones oliva. Se mantienen Oliva Claro `#B0A863`, Crema Pergamino `#E8E4BF`, Madera Mazo `#79553B`, Madera Oscura `#4F3419` y Fondo `#FBFAF4`. El manual debe actualizarse con estos valores.
 - **Logo.** Se usa el logo nuevo (serif verde y laurel dorado) sin modificarlo. Sus letras verdes no forman parte de la paleta del manual: conviene que la firma confirme cuál es el logo oficial y actualice el manual.
 - **Diferencias con el manual.** La V3 vuelve a esquinas pequeñas (2 a 8 px) y filetes finos, cerca del manual. Los únicos degradados son velos oscuros sobre fotografías, para que el texto se lea.
 - **Tipografía (V3).** Marcellus para titulares (capitales romanas, en la línea del logo) y Jost para textos y etiquetas, ambas de Google Fonts con licencia libre (OFL). Sustituyen a Oswald y Montserrat del manual, que debería actualizarse.
@@ -49,7 +49,7 @@ Imágenes de Unsplash, de uso libre según su licencia, cargadas desde su CDN. L
 | Ciudad de noche | `photo-1642854436838-e439e2ec396e` |
 | Biblioteca jurídica | `photo-1619771699034-fec6b1aabde3` |
 
-**Fotografía real incluida:** el retrato de la Dra. Yecenia Yaneth Quiñonez David (`assets/img/dra-yecenia-quinonez-*.webp`) se usa en el inicio, en La firma y en su tarjeta del equipo. Faltan las fotos del resto del equipo.
+**Fotografía real incluida:** el retrato de la Dra. Yecenia Yaneth Quiñonez David, recortado sin fondo (`assets/img/dra-yecenia-recorte-*.webp`), se usa en el inicio y en La firma; su rostro (`dra-yecenia-quinonez-avatar.webp`) en su tarjeta del equipo y junto a la cita. Faltan las fotos del resto del equipo.
 
 ## 6. Técnico
 - **Funciones interactivas (V2).** Tarjeta de orientación del inicio, diálogo de emergencia 24/7, calculadora de abogados (modelo 1:10), recorrido del método, guía interactiva tras un accidente, selector de cobertura, filtro del equipo y formulario de 3 pasos. Todas abren WhatsApp con el mensaje armado; ninguna guarda datos.

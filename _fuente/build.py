@@ -72,15 +72,15 @@ def head(title, desc):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#050404">
+<meta name="theme-color" content="#2E3024">
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Marcellus&amp;display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=4">
-<link rel="stylesheet" href="css/main.css?v=4">
+<link rel="stylesheet" href="css/tokens.css?v=5">
+<link rel="stylesheet" href="css/main.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 </head>"""
 
@@ -194,7 +194,7 @@ def footer():
   <a class="btn btn--olive" href="{WA}" target="_blank" rel="noopener">{icon("whatsapp")}WhatsApp</a>
   <button class="btn btn--cream" type="button" data-sos>{icon("siren")}Emergencia</button>
 </div>
-<script src="js/main.js?v=4" defer></script>
+<script src="js/main.js?v=5" defer></script>
 </body>
 </html>
 """
