@@ -248,6 +248,27 @@ button, input, select, textarea { font: inherit; color: inherit; }
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 72%, transparent 100%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
   mask-composite: intersect;
 }
+.stage__portrait--photo { align-self: center; height: auto; min-height: 0; margin: 0 0 clamp(2.5rem, 2rem + 3vw, 5rem); }
+.stage__portrait--photo::before {
+  left: 14px; right: -14px; top: 14px; bottom: -14px; width: auto; aspect-ratio: auto; translate: none;
+  border-radius: var(--r-md); border: 1px solid rgba(176, 168, 99, 0.45); background: none;
+}
+.stage__portrait--photo::after { content: none; }
+.stage__portrait--photo img {
+  position: relative; left: auto; bottom: auto; translate: none; z-index: 1;
+  width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 18%;
+  border-radius: var(--r-md); -webkit-mask-image: none; mask-image: none;
+}
+.stage__portrait--photo figcaption {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2;
+  padding: 12px 14px; border-radius: var(--r-sm);
+  background: rgba(5, 4, 4, 0.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.stage__portrait--photo figcaption strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.02rem; color: var(--blanco); }
+.stage__portrait--photo figcaption span { display: block; margin-top: 2px; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oliva-claro); }
+.monogram--photo { object-fit: cover; padding: 0; }
+.byline { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.avatar-sm { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
 .stage__side { position: relative; z-index: 2; align-self: center; padding-bottom: clamp(2.5rem, 2rem + 3vw, 5rem); }
 .stage--simple .stage__grid { grid-template-columns: 1.25fr 1fr; align-items: center; }
 .stage--simple .stage__copy, .stage--simple .stage__side { padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem); }
@@ -668,6 +689,7 @@ a.tile--photo:hover img { transform: scale(1.04); }
 @media (max-width: 860px) {
   .stage__grid, .stage--simple .stage__grid { grid-template-columns: 1fr; }
   .stage__portrait { min-height: 400px; order: 3; }
+  .stage__portrait--photo { min-height: 0; max-width: 400px; width: calc(100% - 14px); justify-self: center; }
   .stage__side { order: 2; padding-bottom: var(--s-3); }
   .panel, .calc, .calc__out, .checklist-wrap, .coverage-tool, .footer-cta, .faq-layout, .form-layout { grid-template-columns: 1fr; }
   .calc__out .span-2 { grid-column: auto; }

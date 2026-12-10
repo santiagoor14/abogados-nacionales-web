@@ -23,7 +23,7 @@ En el sitio, los textos pendientes aparecen entre [corchetes], subrayados con pu
 ## 3. Contenido de la firma
 - Cita de la Dra. Quiñonez (Inicio y La Firma): es un borrador redactado por nosotros y debe aprobarse o reemplazarse.
 - Historia de la firma: año de fundación y reseña.
-- Perfil de la Dra. Quiñonez: formación, especializaciones y trayectoria.
+- Perfil de la Dra. Quiñonez: formación, especializaciones y trayectoria (la foto ya está incluida).
 - Equipo: fotografías, cargos definitivos, y los psicólogos, investigadores y peritos.
 - Logos de clientes, con autorización escrita de cada aseguradora (6 espacios).
 - Honorarios: cómo responder "¿Cuánto cuesta la asesoría?" en las preguntas frecuentes.
@@ -44,13 +44,12 @@ Imágenes de Unsplash, de uso libre según su licencia, cargadas desde su CDN. L
 
 | Uso | ID de Unsplash |
 |---|---|
-| Retrato del inicio (persona de stock, no es de la firma) | `photo-1665224752136-4dbe2dfc8195` |
 | Reunión de trabajo | `photo-1517048676732-d65bc937f952` |
 | Firma de un acuerdo | `photo-1564846824194-346b7871b855` |
 | Ciudad de noche | `photo-1642854436838-e439e2ec396e` |
 | Biblioteca jurídica | `photo-1619771699034-fec6b1aabde3` |
 
-**Importante:** el retrato del hero del inicio es una persona de stock. No debe presentarse como miembro de la firma; reemplácelo por una foto real antes de publicar.
+**Fotografía real incluida:** el retrato de la Dra. Yecenia Yaneth Quiñonez David (`assets/img/dra-yecenia-quinonez-*.webp`) se usa en el inicio, en La firma y en su tarjeta del equipo. Faltan las fotos del resto del equipo.
 
 ## 6. Técnico
 - **Funciones interactivas (V2).** Tarjeta de orientación del inicio, diálogo de emergencia 24/7, calculadora de abogados (modelo 1:10), recorrido del método, guía interactiva tras un accidente, selector de cobertura, filtro del equipo y formulario de 3 pasos. Todas abren WhatsApp con el mensaje armado; ninguna guarda datos.

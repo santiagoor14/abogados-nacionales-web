@@ -79,8 +79,8 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&amp;family=Marcellus&amp;display=swap">
-<link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/main.css?v=3">
+<link rel="stylesheet" href="css/tokens.css?v=4">
+<link rel="stylesheet" href="css/main.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>"""
 
@@ -194,7 +194,7 @@ def footer():
   <a class="btn btn--olive" href="{WA}" target="_blank" rel="noopener">{icon("whatsapp")}WhatsApp</a>
   <button class="btn btn--cream" type="button" data-sos>{icon("siren")}Emergencia</button>
 </div>
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
 """
